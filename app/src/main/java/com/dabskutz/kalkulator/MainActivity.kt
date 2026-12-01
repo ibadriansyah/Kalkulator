@@ -64,7 +64,7 @@ fun KalkulatorApp(
             }
             Surface(
                 modifier = Modifier.fillMaxSize(),
-                color = if (state.wallpaperUri != null) Color.Transparent else MaterialTheme.colorScheme.surface
+                color = if (state.isWallpaperLoaded && state.wallpaperUri != null) Color.Transparent else MaterialTheme.colorScheme.surface
             ) {
                 val navController = rememberNavController()
 

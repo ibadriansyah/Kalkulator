@@ -39,7 +39,7 @@ class CalculatorViewModel @Inject constructor(
         }
         viewModelScope.launch {
             dataStoreManager.wallpaperUriFlow.collect { uri ->
-                _state.update { it.copy(wallpaperUri = uri) }
+                _state.update { it.copy(wallpaperUri = uri, isWallpaperLoaded = true) }
             }
         }
     }
