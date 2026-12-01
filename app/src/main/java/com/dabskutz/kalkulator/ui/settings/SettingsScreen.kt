@@ -4,6 +4,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -30,6 +31,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -95,7 +97,7 @@ fun SettingsScreen(
             ) {
                 GlassBox(
                     shape = RoundedCornerShape(14.dp),
-                    elevation = 2.dp,
+                    elevation = 0.dp,
                     modifier = Modifier.size(42.dp)
                 ) {
                     IconButton(
@@ -144,7 +146,7 @@ fun SettingsScreen(
 
             LiquidGlassCard(
                 modifier = Modifier.fillMaxWidth(),
-                elevation = 4.dp
+                elevation = 0.dp
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     ThemeOptionRow(
@@ -195,7 +197,7 @@ fun SettingsScreen(
 
             LiquidGlassCard(
                 modifier = Modifier.fillMaxWidth(),
-                elevation = 4.dp
+                elevation = 0.dp
             ) {
                 val pickImageLauncher = rememberLauncherForActivityResult(
                     contract = ActivityResultContracts.GetContent()
@@ -246,8 +248,12 @@ fun SettingsScreen(
             LiquidGlassCard(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable(onClick = onClearHistory),
-                elevation = 4.dp
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                        onClick = onClearHistory
+                    ),
+                elevation = 0.dp
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -300,7 +306,7 @@ fun SettingsScreen(
 
             LiquidGlassCard(
                 modifier = Modifier.fillMaxWidth(),
-                elevation = 4.dp
+                elevation = 0.dp
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(
@@ -331,7 +337,11 @@ private fun ThemeOptionRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onSelect)
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                onClick = onSelect
+            )
             .padding(vertical = 8.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
@@ -386,7 +396,11 @@ private fun WallpaperOptionRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick)
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                onClick = onClick
+            )
             .padding(vertical = 8.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically

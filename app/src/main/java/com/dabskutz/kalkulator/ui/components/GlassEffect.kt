@@ -31,16 +31,16 @@ fun Modifier.liquidGlass(
     shape: Shape = RoundedCornerShape(22.dp),
     backgroundColor: Color = Color.Unspecified,
     borderColor: Color = Color.Unspecified,
-    elevation: Dp = 6.dp,
+    elevation: Dp = 0.dp,
     highlightIntensity: Float = 0.38f,
     isDark: Boolean = true
 ): Modifier {
     val baseGlassColor = if (backgroundColor != Color.Unspecified) {
         backgroundColor
     } else if (isDark) {
-        Color(0x28FFFFFFL) // Translucent crystal glass over black
+        Color(0x15FFFFFFL) // Sangat transparan untuk Dark Mode
     } else {
-        Color(0x85FFFFFFL) // Frosted pearl glass
+        Color(0x40FFFFFFL) // Lebih transparan untuk Light Mode
     }
 
     val rimHighlightColor = if (borderColor != Color.Unspecified) {
@@ -105,7 +105,7 @@ fun GlassBox(
     shape: Shape = RoundedCornerShape(22.dp),
     backgroundColor: Color = Color.Unspecified,
     borderColor: Color = Color.Unspecified,
-    elevation: Dp = 6.dp,
+    elevation: Dp = 0.dp,
     highlightIntensity: Float = 0.38f,
     content: @Composable BoxScope.() -> Unit
 ) {

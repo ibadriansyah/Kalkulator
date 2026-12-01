@@ -101,7 +101,7 @@ fun CalculatorScreen(
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     GlassBox(
                         shape = RoundedCornerShape(14.dp),
-                        elevation = 2.dp,
+                        elevation = 0.dp,
                         modifier = Modifier.size(42.dp)
                     ) {
                         IconButton(
@@ -118,7 +118,7 @@ fun CalculatorScreen(
 
                     GlassBox(
                         shape = RoundedCornerShape(14.dp),
-                        elevation = 2.dp,
+                        elevation = 0.dp,
                         modifier = Modifier.size(42.dp)
                     ) {
                         IconButton(
@@ -140,7 +140,7 @@ fun CalculatorScreen(
             // Display Section
             GlassBox(
                 shape = RoundedCornerShape(28.dp),
-                elevation = 8.dp,
+                elevation = 0.dp,
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f)

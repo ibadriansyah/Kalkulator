@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.ripple.rememberRipple
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -53,19 +52,19 @@ fun CalculatorButton(
         ButtonStyle.NUMBER -> {
             if (isDark) {
                 ButtonGlassConfig(
-                    bg = Color(0x33FFFFFFL), // 20% white translucent crystal glass
-                    border = Color.White.copy(alpha = 0.65f), // Bright specular refraction rim
+                    bg = Color(0x33FFFFFFL),
+                    border = Color.White.copy(alpha = 0.65f),
                     text = LiquidGlassColor.DarkTextPrimary,
                     highlight = 0.40f,
-                    elevation = 6.dp
+                    elevation = 0.dp
                 )
             } else {
                 ButtonGlassConfig(
-                    bg = Color(0x8AFFFFFFL), // 54% frosted pearl glass
+                    bg = Color(0x8AFFFFFFL),
                     border = Color.White.copy(alpha = 0.90f),
                     text = LiquidGlassColor.LightTextPrimary,
                     highlight = 0.45f,
-                    elevation = 4.dp
+                    elevation = 0.dp
                 )
             }
         }
@@ -75,7 +74,7 @@ fun CalculatorButton(
                 border = if (isDark) LiquidGlassColor.DarkAccentLight.copy(alpha = 0.75f) else LiquidGlassColor.LightAccent.copy(alpha = 0.70f),
                 text = if (isDark) LiquidGlassColor.DarkOrangeLight else LiquidGlassColor.DarkAccent,
                 highlight = 0.38f,
-                elevation = 6.dp
+                elevation = 0.dp
             )
         }
         ButtonStyle.EQUALS -> {
@@ -84,7 +83,7 @@ fun CalculatorButton(
                 border = Color.White.copy(alpha = 0.85f),
                 text = Color.White,
                 highlight = 0.50f,
-                elevation = 8.dp
+                elevation = 0.dp
             )
         }
         ButtonStyle.ACTION -> {
@@ -93,7 +92,7 @@ fun CalculatorButton(
                 border = LiquidGlassColor.ActionClear.copy(alpha = 0.75f),
                 text = if (isDark) Color(0xFFFF9494L) else LiquidGlassColor.ActionClear,
                 highlight = 0.35f,
-                elevation = 5.dp
+                elevation = 0.dp
             )
         }
     }
@@ -110,7 +109,7 @@ fun CalculatorButton(
             )
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
-                indication = rememberRipple(bounded = true, color = textColor),
+                indication = null,
                 onClick = {
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     onClick()
@@ -145,7 +144,7 @@ fun LiquidGlassCard(
     shape: Shape = RoundedCornerShape(20.dp),
     backgroundColor: Color = Color.Unspecified,
     borderColor: Color = Color.Unspecified,
-    elevation: Dp = 6.dp,
+    elevation: Dp = 0.dp,
     content: @Composable BoxScope.() -> Unit
 ) {
     val isDark = LocalDarkTheme.current
