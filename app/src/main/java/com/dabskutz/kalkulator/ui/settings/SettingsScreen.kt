@@ -199,16 +199,25 @@ fun SettingsScreen(
                 modifier = Modifier.fillMaxWidth(),
                 elevation = 0.dp
             ) {
+                val context = androidx.compose.ui.platform.LocalContext.current
                 val pickImageLauncher = rememberLauncherForActivityResult(
-                    contract = ActivityResultContracts.GetContent()
+                    contract = ActivityResultContracts.OpenDocument()
                 ) { uri ->
-                    onWallpaperChanged(uri?.toString())
+                    uri?.let {
+                        try {
+                            val takeFlags = android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION
+                            context.contentResolver.takePersistableUriPermission(it, takeFlags)
+                        } catch (e: Exception) {
+                            e.printStackTrace()
+                        }
+                        onWallpaperChanged(it.toString())
+                    }
                 }
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     WallpaperOptionRow(
                         title = "Set Wallpaper",
                         subtitle = "Choose an image from your gallery",
-                        onClick = { pickImageLauncher.launch("image/*") },
+                        onClick = { pickImageLauncher.launch(arrayOf("image/*")) },
                         isDark = isDark
                     )
                     if (wallpaperUri != null) {
@@ -310,7 +319,7 @@ fun SettingsScreen(
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(
-                        text = "Kalkulator v1.0.4",
+                        text = "Kalkulator v1.0.5",
                         fontSize = 16.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onBackground
