@@ -23,6 +23,7 @@ private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(na
 
 private val THEME_KEY = stringPreferencesKey("theme_mode")
 private val HISTORY_KEY = stringPreferencesKey("history_data")
+private val WALLPAPER_URI_KEY = stringPreferencesKey("wallpaper_uri")
 
 /**
  * Thread-safe DataStore manager for app preferences and calculation history.
@@ -70,6 +71,28 @@ class DataStoreManager @Inject constructor(
         context.dataStore.edit { prefs ->
             val serializable = entries.map { SerializableHistoryEntry.fromModel(it) }
             prefs[HISTORY_KEY] = Json.encodeToString(serializable)
+        }
+    }
+
+    val wallpaperUriFlow: Flow<String?> = context.dataStore.data
+        .catch { exception ->
+            if (exception is IOException) {
+                emit(emptyPreferences())
+            } else {
+                throw exception
+            }
+        }
+        .map { prefs ->
+            prefs[WALLPAPER_URI_KEY]
+        }
+
+    suspend fun setWallpaperUri(uri: String?) {
+        context.dataStore.edit { prefs ->
+            if (uri != null) {
+                prefs[WALLPAPER_URI_KEY] = uri
+            } else {
+                prefs.remove(WALLPAPER_URI_KEY)
+            }
         }
     }
 }

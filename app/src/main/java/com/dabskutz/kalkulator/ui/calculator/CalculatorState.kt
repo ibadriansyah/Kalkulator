@@ -20,5 +20,6 @@ data class CalculatorState(
     val history: List<HistoryEntry> = emptyList(),
     val error: String? = null,
     val themeMode: ThemeMode = ThemeMode.System,
-    val showClearHistoryDialog: Boolean = false
+    val showClearHistoryDialog: Boolean = false,
+    val wallpaperUri: String? = null
 )

@@ -5,12 +5,17 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import coil.compose.AsyncImage
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -48,8 +53,20 @@ fun KalkulatorApp(
     }
 
     LiquidGlassTheme(darkTheme = darkTheme) {
-        Surface(modifier = Modifier.fillMaxSize()) {
-            val navController = rememberNavController()
+        Box(modifier = Modifier.fillMaxSize()) {
+            state.wallpaperUri?.let { uriString ->
+                AsyncImage(
+                    model = uriString,
+                    contentDescription = "Wallpaper",
+                    modifier = Modifier.fillMaxSize(),
+                    contentScale = ContentScale.Crop
+                )
+            }
+            Surface(
+                modifier = Modifier.fillMaxSize(),
+                color = if (state.wallpaperUri != null) Color.Transparent else MaterialTheme.colorScheme.surface
+            ) {
+                val navController = rememberNavController()
 
             NavHost(
                 navController = navController,
@@ -75,7 +92,8 @@ fun KalkulatorApp(
                         onClearAll = {
                             viewModel.onClearHistory()
                         },
-                        historyEntries = state.history
+                        historyEntries = state.history,
+                        wallpaperUri = state.wallpaperUri
                     )
                 }
                 composable("settings") {
@@ -83,7 +101,9 @@ fun KalkulatorApp(
                         onNavigateBack = { navController.popBackStack() },
                         themeMode = state.themeMode,
                         onThemeChanged = { mode -> viewModel.onThemeChanged(mode) },
-                        onClearHistory = { viewModel.onClearHistory() }
+                        onClearHistory = { viewModel.onClearHistory() },
+                        wallpaperUri = state.wallpaperUri,
+                        onWallpaperChanged = { uri -> viewModel.onWallpaperUriChanged(uri) }
                     )
                 }
             }

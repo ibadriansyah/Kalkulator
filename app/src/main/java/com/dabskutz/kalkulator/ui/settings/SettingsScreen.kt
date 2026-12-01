@@ -1,8 +1,9 @@
 package com.dabskutz.kalkulator.ui.settings
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -23,6 +24,7 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.DeleteSweep
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.Wallpaper
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -46,11 +48,15 @@ fun SettingsScreen(
     onNavigateBack: () -> Unit,
     themeMode: ThemeMode,
     onThemeChanged: (ThemeMode) -> Unit,
-    onClearHistory: () -> Unit
+    onClearHistory: () -> Unit,
+    wallpaperUri: String?,
+    onWallpaperChanged: (String?) -> Unit
 ) {
     val isDark = LocalDarkTheme.current
 
-    val bgBrush = if (isDark) {
+    val bgBrush = if (wallpaperUri != null) {
+        Brush.verticalGradient(colors = listOf(Color.Transparent, Color.Transparent))
+    } else if (isDark) {
         Brush.verticalGradient(
             colors = listOf(
                 Color(0xFF000000),
@@ -167,7 +173,57 @@ fun SettingsScreen(
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            // Section 2: Data & Privacy
+            // Section 2: Wallpaper
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.padding(start = 4.dp, bottom = 8.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Wallpaper,
+                    contentDescription = null,
+                    tint = if (isDark) LiquidGlassColor.DarkOrange else LiquidGlassColor.LightOrange,
+                    modifier = Modifier.size(20.dp)
+                )
+                Spacer(modifier = Modifier.size(8.dp))
+                Text(
+                    text = "Wallpaper",
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onBackground
+                )
+            }
+
+            LiquidGlassCard(
+                modifier = Modifier.fillMaxWidth(),
+                elevation = 4.dp
+            ) {
+                val pickImageLauncher = rememberLauncherForActivityResult(
+                    contract = ActivityResultContracts.GetContent()
+                ) { uri ->
+                    onWallpaperChanged(uri?.toString())
+                }
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    WallpaperOptionRow(
+                        title = "Set Wallpaper",
+                        subtitle = "Choose an image from your gallery",
+                        onClick = { pickImageLauncher.launch("image/*") },
+                        isDark = isDark
+                    )
+                    if (wallpaperUri != null) {
+                        WallpaperOptionRow(
+                            title = "Clear Wallpaper",
+                            subtitle = "Remove current background image",
+                            onClick = { onWallpaperChanged(null) },
+                            isDark = isDark,
+                            isDestructive = true
+                        )
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(24.dp))
+
+            // Section 3: Data & Privacy
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.padding(start = 4.dp, bottom = 8.dp)
@@ -222,7 +278,7 @@ fun SettingsScreen(
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            // Section 3: About
+            // Section 4: About
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.padding(start = 4.dp, bottom = 8.dp)
@@ -315,6 +371,42 @@ private fun ThemeOptionRow(
                     modifier = Modifier.size(16.dp)
                 )
             }
+        }
+    }
+}
+
+@Composable
+private fun WallpaperOptionRow(
+    title: String,
+    subtitle: String,
+    onClick: () -> Unit,
+    isDark: Boolean,
+    isDestructive: Boolean = false
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .padding(vertical = 8.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                fontSize = 15.sp,
+                fontWeight = FontWeight.Medium,
+                color = if (isDestructive) {
+                    LiquidGlassColor.ActionClear
+                } else {
+                    MaterialTheme.colorScheme.onBackground
+                }
+            )
+            Text(
+                text = subtitle,
+                fontSize = 12.sp,
+                color = if (isDark) LiquidGlassColor.DarkTextSecondary else LiquidGlassColor.LightTextSecondary
+            )
         }
     }
 }

@@ -50,11 +50,14 @@ fun HistoryScreen(
     onReuseEntry: (HistoryEntry) -> Unit,
     onDeleteEntry: (Long) -> Unit,
     onClearAll: () -> Unit,
-    historyEntries: List<HistoryEntry>
+    historyEntries: List<HistoryEntry>,
+    wallpaperUri: String?
 ) {
     val isDark = LocalDarkTheme.current
 
-    val bgBrush = if (isDark) {
+    val bgBrush = if (wallpaperUri != null) {
+        Brush.verticalGradient(colors = listOf(Color.Transparent, Color.Transparent))
+    } else if (isDark) {
         Brush.verticalGradient(
             colors = listOf(
                 Color(0xFF000000),

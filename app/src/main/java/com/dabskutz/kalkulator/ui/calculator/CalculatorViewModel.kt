@@ -37,6 +37,11 @@ class CalculatorViewModel @Inject constructor(
                 _state.update { it.copy(themeMode = mode) }
             }
         }
+        viewModelScope.launch {
+            dataStoreManager.wallpaperUriFlow.collect { uri ->
+                _state.update { it.copy(wallpaperUri = uri) }
+            }
+        }
     }
 
     /**
@@ -255,6 +260,12 @@ class CalculatorViewModel @Inject constructor(
     fun onClearHistory() {
         viewModelScope.launch {
             historyRepository.clearAll()
+        }
+    }
+
+    fun onWallpaperUriChanged(uri: String?) {
+        viewModelScope.launch {
+            dataStoreManager.setWallpaperUri(uri)
         }
     }
 

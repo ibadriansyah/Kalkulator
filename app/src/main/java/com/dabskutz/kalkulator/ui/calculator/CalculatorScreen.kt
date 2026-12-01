@@ -51,7 +51,9 @@ fun CalculatorScreen(
     val state by viewModel.state.collectAsState()
     val isDark = LocalDarkTheme.current
 
-    val bgBrush = if (isDark) {
+    val bgBrush = if (state.wallpaperUri != null) {
+        Brush.verticalGradient(colors = listOf(Color.Transparent, Color.Transparent))
+    } else if (isDark) {
         Brush.verticalGradient(
             colors = listOf(
                 Color(0xFF000000),
