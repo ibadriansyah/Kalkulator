@@ -68,43 +68,44 @@ fun KalkulatorApp(
             ) {
                 val navController = rememberNavController()
 
-            NavHost(
-                navController = navController,
-                startDestination = "calculator"
-            ) {
-                composable("calculator") {
-                    CalculatorScreen(
-                        onNavigateToSettings = { navController.navigate("settings") },
-                        onNavigateToHistory = { navController.navigate("history") },
-                        viewModel = viewModel
-                    )
-                }
-                composable("history") {
-                    HistoryScreen(
-                        onNavigateBack = { navController.popBackStack() },
-                        onReuseEntry = { entry ->
-                            viewModel.onReuseHistory(entry)
-                            navController.popBackStack()
-                        },
-                        onDeleteEntry = { id ->
-                            viewModel.onDeleteHistoryEntry(id)
-                        },
-                        onClearAll = {
-                            viewModel.onClearHistory()
-                        },
-                        historyEntries = state.history,
-                        wallpaperUri = state.wallpaperUri
-                    )
-                }
-                composable("settings") {
-                    SettingsScreen(
-                        onNavigateBack = { navController.popBackStack() },
-                        themeMode = state.themeMode,
-                        onThemeChanged = { mode -> viewModel.onThemeChanged(mode) },
-                        onClearHistory = { viewModel.onClearHistory() },
-                        wallpaperUri = state.wallpaperUri,
-                        onWallpaperChanged = { uri -> viewModel.onWallpaperUriChanged(uri) }
-                    )
+                NavHost(
+                    navController = navController,
+                    startDestination = "calculator"
+                ) {
+                    composable("calculator") {
+                        CalculatorScreen(
+                            onNavigateToSettings = { navController.navigate("settings") },
+                            onNavigateToHistory = { navController.navigate("history") },
+                            viewModel = viewModel
+                        )
+                    }
+                    composable("history") {
+                        HistoryScreen(
+                            onNavigateBack = { navController.popBackStack() },
+                            onReuseEntry = { entry ->
+                                viewModel.onReuseHistory(entry)
+                                navController.popBackStack()
+                            },
+                            onDeleteEntry = { id ->
+                                viewModel.onDeleteHistoryEntry(id)
+                            },
+                            onClearAll = {
+                                viewModel.onClearHistory()
+                            },
+                            historyEntries = state.history,
+                            wallpaperUri = state.wallpaperUri
+                        )
+                    }
+                    composable("settings") {
+                        SettingsScreen(
+                            onNavigateBack = { navController.popBackStack() },
+                            themeMode = state.themeMode,
+                            onThemeChanged = { mode -> viewModel.onThemeChanged(mode) },
+                            onClearHistory = { viewModel.onClearHistory() },
+                            wallpaperUri = state.wallpaperUri,
+                            onWallpaperChanged = { uri -> viewModel.onWallpaperUriChanged(uri) }
+                        )
+                    }
                 }
             }
         }
